@@ -1,0 +1,72 @@
+/* pages/settings/settings.wxss */
+
+.container {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.header {
+  margin-bottom: 30rpx;
+}
+
+.header-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.settings-list {
+  background-color: white;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.setting-item:last-child {
+  border-bottom: none;
+}
+
+.setting-label {
+  font-size: 32rpx;
+  color: #333;
+}
+
+.setting-arrow {
+  font-size: 32rpx;
+  color: #ccc;
+}
+
+/* 夜间模式样式 */
+.night-mode .container {
+  background-color: #1a1a1a;
+}
+
+.night-mode .header-title {
+  color: #ccc;
+  text-shadow: 0 2rpx 4rpx rgba(0,0,0,0.5);
+}
+
+.night-mode .settings-list {
+  background-color: #2a2a2a;
+  border: 1rpx solid #3a3a3a;
+}
+
+.night-mode .setting-item {
+  border-bottom: 1rpx solid #3a3a3a;
+}
+
+.night-mode .setting-label {
+  color: #ccc;
+}
+
+.night-mode .setting-arrow {
+  color: #666;
+}

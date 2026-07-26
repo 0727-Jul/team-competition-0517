@@ -1,0 +1,35 @@
+<view class="container">
+  <!-- 顶部操作栏 -->
+  <view class="top-bar">
+    <view class="top-left">
+      <button class="back-btn" bindtap="navigateBack">返回</button>
+      <text class="page-title">监控区域编辑</text>
+    </view>
+    <view class="top-right">
+      <button class="save-btn" bindtap="saveArea">保存</button>
+      <button class="cancel-btn" bindtap="cancelEdit">取消</button>
+    </view>
+  </view>
+
+  <!-- 视频帧背景 -->
+  <view class="video-frame" bindtap="addVertex">
+    <image src="{{videoFrame}}" mode="aspectFill"></image>
+    <!-- 绘制区域 -->
+    <view class="drawing-area">
+      <view wx:if="{{vertices.length > 0}}" class="polygon">
+        <view wx:for="{{vertices}}" wx:key="index" class="vertex" 
+              style="left: {{item.x}}rpx; top: {{item.y}}rpx;" 
+              bindlongpress="completeDrawing">
+        </view>
+        <view class="polygon-line" style="clip-path: polygon({{polygonPath}}); background-color: rgba(255, 107, 53, 0.3);">
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 区域名称输入 -->
+  <view class="area-name-input" wx:if="{{showNameInput}}">
+    <input type="text" placeholder="请输入区域名称" value="{{areaName}}" bindinput="inputAreaName" />
+    <button class="confirm-btn" bindtap="confirmAreaName">确认</button>
+  </view>
+</view>

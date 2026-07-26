@@ -1,0 +1,71 @@
+<!--alert-list.wxml-->
+<scroll-view class="scrollarea {{nightMode ? 'night-mode' : ''}}" scroll-y type="list">
+  <!-- 筛选栏 -->
+  <view class="filter-bar {{nightMode ? 'night-mode' : ''}}">
+    <view class="filter-item" bindtap="showLevelFilter">
+      <text class="filter-text">{{selectedLevel || '告警等级'}}</text>
+      <image class="filter-icon" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dropdown%20arrow%20icon&image_size=square"></image>
+    </view>
+    <view class="filter-item" bindtap="showTypeFilter">
+      <text class="filter-text">{{selectedType || '告警类型'}}</text>
+      <image class="filter-icon" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dropdown%20arrow%20icon&image_size=square"></image>
+    </view>
+    <view class="filter-item" bindtap="showTimeFilter">
+      <text class="filter-text">{{selectedTime || '时间筛选'}}</text>
+      <image class="filter-icon" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dropdown%20arrow%20icon&image_size=square"></image>
+    </view>
+  </view>
+  
+  <!-- 告警列表 -->
+  <view class="alert-list {{nightMode ? 'night-mode' : ''}}">
+    <view class="alert-item fade-in" wx:for="{{filteredAlertList}}" wx:key="id" bindtap="navigateToDetail" data-id="{{item.id}}">
+      <view class="alert-content">
+        <view class="alert-header">
+          <text class="alert-time text-muted">{{item.time}}</text>
+          <view class="alert-level" style="background-color: {{item.levelColor}}">
+            <text class="alert-level-text">{{item.level}}</text>
+          </view>
+        </view>
+        <text class="alert-camera title">{{item.camera}}</text>
+        <text class="alert-type">{{item.type}}</text>
+      </view>
+      <image class="alert-image" src="{{item.image}}" mode="aspectFill"></image>
+      <view class="action-buttons">
+        <view class="action-button read">
+          <image class="action-button-icon" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=checkmark%20icon&image_size=square"></image>
+          <text>已读</text>
+        </view>
+        <view class="action-button delete">
+          <image class="action-button-icon" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=trash%20icon&image_size=square"></image>
+          <text>删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 空状态 -->
+  <view class="empty-state fade-in" wx:if="{{filteredAlertList.length === 0}}">
+    <image class="empty-icon" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=empty%20state%20illustration&image_size=square"></image>
+    <text class="empty-text">暂无告警信息</text>
+  </view>
+  
+  <!-- 筛选弹窗 -->
+  <view class="filter-modal" wx:if="{{showFilterModal}}">
+    <view class="filter-modal-content">
+      <view class="filter-modal-header">
+        <text class="filter-modal-title">{{filterModalTitle}}</text>
+        <text class="filter-modal-close" bindtap="closeFilterModal">×</text>
+      </view>
+      <view class="filter-modal-body">
+        <view class="filter-option" wx:for="{{filterOptions}}" wx:key="id" bindtap="selectFilterOption" data-value="{{item.value}}">
+          <text class="filter-option-text">{{item.label}}</text>
+          <image class="filter-option-check" wx:if="{{selectedFilterValue === item.value}}" src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=checkmark%20icon&image_size=square"></image>
+        </view>
+      </view>
+      <view class="filter-modal-footer">
+        <text class="filter-modal-reset btn btn-secondary" bindtap="resetFilter">重置</text>
+        <text class="filter-modal-confirm btn btn-primary" bindtap="confirmFilter">确定</text>
+      </view>
+    </view>
+  </view>
+</scroll-view>

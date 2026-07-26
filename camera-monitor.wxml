@@ -1,0 +1,85 @@
+<view class="container {{nightMode ? 'night-mode' : ''}}">
+  <view class="top-bar">
+    <view class="top-left">
+      <view class="back-btn" bindtap="navigateBack">返回</view>
+    </view>
+    <view class="top-center">
+      <text class="camera-name">{{cameraName}}</text>
+    </view>
+    <view class="top-right">
+      <view class="more-btn" bindtap="showMoreMenu">更多</view>
+    </view>
+  </view>
+
+  <view class="video-wrapper">
+      <image src="{{imageUrl}}" class="video-image" 
+      mode="widthFix"style="width:100%;height:100%;"></image>
+    <view class="alarm-tag">
+      <text class="alarm-type">{{alarmType}}</text>
+      <text class="alarm-time">{{alarmTime}}</text>
+    </view>
+    <view class="recording-tag" wx:if="{{isRecording}}">
+      <view class="recording-dot"></view>
+      <text class="recording-text">录制中 {{recordingDurationStr}}</text>
+    </view>
+    <view class="stop-record-btn" wx:if="{{isRecording}}" bindtap="stopRecording">
+      <view class="stop-record-inner">
+        <text class="stop-record-icon">⏹</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="function-btn" bindtap="navigateToAreaEdit">
+      <text>区域编辑</text>
+    </view>
+    <view class="function-btn" bindtap="toggleNightMode">
+      <text>{{nightMode ? '日间模式' : '夜间模式'}}</text>
+    </view>
+    <view class="function-btn" bindtap="setAlarmLevel">
+      <text class="current-level level-{{currentAlarmLevel === '低' ? 'low' : (currentAlarmLevel === '中' ? 'medium' : 'high')}}">{{currentAlarmLevel}}</text>
+      <text>告警等级</text>
+    </view>
+    <view class="function-btn" bindtap="deviceLinkage">
+      <text>设备联动</text>
+    </view>
+  </view>
+
+  <view class="modal-overlay" wx:if="{{showAlarmLevelModal}}" bindtap="closeAlarmLevelModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-item" bindtap="selectAlarmLevel" data-level="低">
+        <text>低</text>
+      </view>
+      <view class="modal-item" bindtap="selectAlarmLevel" data-level="中">
+        <text>中</text>
+      </view>
+      <view class="modal-item" bindtap="selectAlarmLevel" data-level="高">
+        <text>高</text>
+      </view>
+      <view class="modal-item cancel" bindtap="closeAlarmLevelModal">
+        <text>取消</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="modal-overlay" wx:if="{{showMoreMenu}}" bindtap="closeMoreMenu">
+    <view class="more-menu-content" catchtap="stopPropagation">
+      <view class="more-menu-item" bindtap="refreshCamera">
+        <text class="more-menu-icon">↻</text>
+        <text class="more-menu-text">刷新画面</text>
+      </view>
+      <view class="more-menu-item" bindtap="snapshot">
+        <text class="more-menu-icon">📷</text>
+        <text class="more-menu-text">截图保存</text>
+      </view>
+      <view class="more-menu-item" bindtap="recordVideo">
+        <text class="more-menu-icon">{{isRecording ? '⏹️' : '📹'}}</text>
+        <text class="more-menu-text">{{isRecording ? '停止录制' : '录制视频'}}</text>
+      </view>
+      <view class="more-menu-item" bindtap="cameraSettings">
+        <text class="more-menu-icon">⚙️</text>
+        <text class="more-menu-text">摄像头设置</text>
+      </view>
+    </view>
+  </view>
+</view>

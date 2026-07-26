@@ -1,0 +1,112 @@
+.container {
+  background-color: #f5e6d3;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container.night-mode {
+  background-color: #1a1a1a;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #667eea;
+  color: #ffffff;
+}
+
+.container.night-mode .header {
+  background-color: #1a1a1a;
+  border-bottom: 1rpx solid #333333;
+}
+
+.back-btn {
+  font-size: 28rpx;
+  padding: 12rpx 20rpx;
+}
+
+.page-title {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.placeholder {
+  width: 80rpx;
+}
+
+.form-container {
+  flex: 1;
+  padding: 40rpx 20rpx;
+}
+
+.form-item {
+  margin-bottom: 40rpx;
+}
+
+.label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-bottom: 12rpx;
+  color: #333333;
+}
+
+.container.night-mode .label {
+  color: #ffffff;
+}
+
+.input {
+  background-color: #ffffff;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  border: 1rpx solid #e0e0e0;
+}
+
+.container.night-mode .input {
+  background-color: #333333;
+  border-color: #555555;
+  color: #ffffff;
+}
+
+.picker {
+  background-color: #ffffff;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  border: 1rpx solid #e0e0e0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.container.night-mode .picker {
+  background-color: #333333;
+  border-color: #555555;
+  color: #ffffff;
+}
+
+.picker-text {
+  flex: 1;
+}
+
+.button-container {
+  margin-top: 60rpx;
+}
+
+.add-button {
+  background-color: #667eea;
+  color: #ffffff;
+  font-size: 32rpx;
+  font-weight: bold;
+  padding: 24rpx;
+  border-radius: 8rpx;
+  width: 100%;
+}
+
+.container.night-mode .add-button {
+  background-color: #4a5bbf;
+}

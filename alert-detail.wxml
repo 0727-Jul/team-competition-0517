@@ -1,0 +1,50 @@
+<!--alert-detail.wxml-->
+<scroll-view class="scrollarea {{nightMode ? 'night-mode' : ''}}" scroll-y type="list">
+  <!-- 告警头部信息 -->
+  <view class="alert-header fade-in">
+    <view class="alert-header-top flex justify-between align-center">
+      <view class="alert-level" style="background-color: {{alertData.levelColor}}">
+        <text class="alert-level-text">{{alertData.level}}</text>
+      </view>
+      <text class="alert-time text-muted">{{alertData.time}}</text>
+    </view>
+    <text class="alert-camera title">{{alertData.camera}}</text>
+    <text class="alert-type">{{alertData.type}}</text>
+  </view>
+  
+  <!-- 告警媒体内容 -->
+  <view class="alert-media fade-in">
+    <image wx:if="{{!alertData.isVideo}}" class="alert-image" src="{{alertData.image}}" mode="aspectFill"></image>
+    <view wx:else class="alert-video">
+      <video class="alert-video-player" src="{{alertData.video}}" controls></video>
+    </view>
+    <text class="alert-description">{{alertData.description}}</text>
+  </view>
+  
+  <!-- 告警位置信息 -->
+  <view class="alert-location fade-in">
+    <text class="location-title subtitle">告警位置</text>
+    <text class="location-info text-secondary">{{alertData.location}}</text>
+    <view class="location-map">
+      <image class="map-image" src="{{alertData.mapImage}}" mode="aspectFill"></image>
+      <!-- 红色边框标记人物位置 -->
+      <view wx:for="{{alertData.persons}}" wx:key="index" class="person-marker" style="top: {{item.top}}; left: {{item.left}}; width: {{item.width}}; height: {{item.height}};"></view>
+    </view>
+  </view>
+  
+  <!-- 操作按钮 -->
+  <view class="action-buttons fade-in">
+    <view class="action-button" bindtap="triggerDevice">
+      <image class="action-icon" src="/images/联动设备.png"></image>
+      <text class="action-text">联动设备</text>
+    </view>
+    <view class="action-button" bindtap="markAsFalseAlarm">
+      <image class="action-icon" src="/images/标记误报.png"></image>
+      <text class="action-text">标记误报</text>
+    </view>
+    <view class="action-button" bindtap="shareAlert">
+      <image class="action-icon" src="/images/分享告警.png"></image>
+      <text class="action-text">分享告警</text>
+    </view>
+  </view>
+</scroll-view>

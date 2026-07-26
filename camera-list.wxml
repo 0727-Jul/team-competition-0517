@@ -1,0 +1,34 @@
+<view class="container {{nightMode ? 'night-mode' : ''}}">
+  <view class="title-section">
+    <text class="page-title">摄像头列表</text>
+  </view>
+
+  <view class="filter-bar">
+    <picker bindchange="bindFilterChange" range="{{filterOptions}}" value="{{filterIndex}}">
+      <view class="filter-picker">
+        <text class="filter-text">{{filterOptions[filterIndex]}}</text>
+        <text class="filter-arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="camera-list">
+    <view wx:for="{{cameras}}" wx:key="id" class="camera-card" bindtap="navigateToMonitor" data-id="{{item.id}}">
+      <view class="camera-image-wrapper">
+        <image src="{{item.thumbnail}}" mode="aspectFill" class="camera-image"></image>
+        <view class="status-dot {{item.status === 'online' ? 'online' : 'offline'}}"></view>
+      </view>
+      <view class="camera-info">
+        <text class="camera-name">{{item.name}}</text>
+        <text class="camera-time">最后更新: {{item.lastUpdate}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="add-btn-wrapper">
+    <view class="add-btn" bindtap="addCamera">
+      <text class="add-icon">+</text>
+      <text class="add-text">添加摄像头</text>
+    </view>
+  </view>
+</view>

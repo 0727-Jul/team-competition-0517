@@ -1,0 +1,50 @@
+<view class="container {{nightMode ? 'night-mode' : ''}}">
+  <view class="header">
+    <text class="title">用户协议</text>
+  </view>
+  
+  <view class="content">
+    <view class="article">
+      <text class="article-title">一、服务条款的确认和接纳</text>
+      <text class="article-content">
+        欢迎使用智鉴卫盾小程序（以下简称"本服务"）。本服务由智鉴卫盾团队（以下简称"我们"）提供。您通过微信小程序使用本服务即表示您已阅读、理解并同意接受本协议的全部条款。
+      </text>
+      
+      <text class="article-title">二、用户账号</text>
+      <text class="article-content">
+        1. 您必须是具备完全民事行为能力的自然人。若您不具备完全民事行为能力，需在监护人的陪同下使用本服务。
+        2. 您需要使用手机号或微信账号注册并登录本服务。您应妥善保管您的账号和密码，并对您账号下的所有活动负责。
+      </text>
+      
+      <text class="article-title">三、服务内容</text>
+      <text class="article-content">
+        本服务提供智能监控、告警管理、设备联动等功能。我们有权随时调整或终止部分或全部服务内容，无需提前通知。
+      </text>
+      
+      <text class="article-title">四、用户行为规范</text>
+      <text class="article-content">
+        您同意在使用本服务时遵守国家法律法规和公序良俗，不得利用本服务从事违法违规活动，包括但不限于：传播有害信息、侵犯他人权益、干扰服务正常运行等。
+      </text>
+      
+      <text class="article-title">五、隐私保护</text>
+      <text class="article-content">
+        我们重视您的隐私保护。您的个人信息将按照《隐私政策》的规定进行收集、使用和保护。
+      </text>
+      
+      <text class="article-title">六、协议的变更和终止</text>
+      <text class="article-content">
+        我们有权随时修改本协议，并通过小程序公告的方式通知您。您继续使用本服务即表示接受修改后的协议。您可以随时注销账号终止使用本服务。
+      </text>
+      
+      <text class="article-title">七、免责声明</text>
+      <text class="article-content">
+        本服务按"现状"提供，我们不保证服务的准确性、完整性或可靠性。对于因使用本服务造成的任何损失，我们不承担责任。
+      </text>
+      
+      <text class="article-title">八、其他条款</text>
+      <text class="article-content">
+        本协议的解释权归智鉴卫盾团队所有。本协议未尽事宜，参照国家相关法律法规执行。
+      </text>
+    </view>
+  </view>
+</view>

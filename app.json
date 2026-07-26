@@ -1,0 +1,86 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/register/register",
+    "pages/index/index",
+    "pages/full-map/full-map",
+    "pages/personal-center/personal-center",
+    "pages/faq/faq",
+    "pages/guide/guide",
+    "pages/faceLib/faceLib",
+    "pages/faceInput/faceInput",
+    "pages/alert/alert-list",
+    "pages/alert/alert-detail",
+    "pages/alarm-center/alarm-center",
+    "pages/alarm-handle/alarm-handle",
+    "pages/alarm-detail/alarm-detail",
+    "pages/device-config/device-config",
+    "pages/add-device/add-device",
+    "pages/login-log/login-log",
+    "pages/camera-list/camera-list",
+    "pages/camera-monitor/camera-monitor",
+    "pages/area-edit/area-edit",
+    "pages/settings/settings",
+    "pages/detail/detail",
+    "pages/category/category",
+    "pages/image-preview/image-preview",
+    "pages/agreement/user-agreement",
+    "pages/agreement/privacy-policy",
+    "pages/permission/permission",
+    "pages/multimodal-alert/multimodal-alert",
+    "pages/multimodal-detail/multimodal-detail",
+    "pages/graded-alert/graded-alert",
+    "pages/graded-detail/graded-detail",
+    "pages/statistics/statistics",
+    "pages/ticket-list/ticket-list",
+    "pages/ticket-detail/ticket-detail",
+    "pages/ticket-create/ticket-create",
+    "pages/role-manage/role-manage",
+    "pages/emergency-help/emergency-help"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1a1a1a",
+    "navigationBarTitleText": "智鉴卫盾",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#667eea",
+    "backgroundColor": "#1a1a1a",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/房子.png",
+        "selectedIconPath": "images/icon_home_selected.png"
+      },
+      {
+        "pagePath": "pages/alert/alert-list",
+        "text": "告警",
+        "iconPath": "images/星星.png",
+        "selectedIconPath": "images/icon_collection_selected.png"
+      },
+      {
+        "pagePath": "pages/camera-list/camera-list",
+        "text": "监控",
+        "iconPath": "images/camera.png",
+        "selectedIconPath": "images/camera-selected.png"
+      },
+      {
+        "pagePath": "pages/personal-center/personal-center",
+        "text": "我的",
+        "iconPath": "images/settings.png",
+        "selectedIconPath": "images/setting-selected.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于实时地图功能，显示您的当前位置"
+    }
+  }
+}

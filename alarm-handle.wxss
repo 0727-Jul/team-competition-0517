@@ -1,0 +1,236 @@
+page {
+  background-color: #f5f5f5;
+}
+
+.scrollarea {
+  height: 100vh;
+}
+
+.container {
+  padding: 20rpx;
+}
+
+.alarm-stats {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.stat-item {
+  flex: 1;
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 25rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.stat-value {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #667eea;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.alarm-list {
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 25rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.section-more {
+  font-size: 24rpx;
+  color: #667eea;
+}
+
+.alarm-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15rpx;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.alarm-image {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 12rpx;
+  flex-shrink: 0;
+}
+
+.alarm-item:last-child {
+  border-bottom: none;
+}
+
+.alarm-icon {
+  font-size: 40rpx;
+  flex-shrink: 0;
+}
+
+.alarm-icon.warning {
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.alarm-content {
+  flex: 1;
+}
+
+.alarm-arrow {
+  font-size: 40rpx;
+  color: #ccc;
+  padding-right: 10rpx;
+}
+
+.alarm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.alarm-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.alarm-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.alarm-location {
+  font-size: 24rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.alarm-handler {
+  font-size: 22rpx;
+  color: #666;
+  margin-bottom: 5rpx;
+}
+
+.handler-label {
+  color: #999;
+}
+
+.handler-name {
+  color: #333;
+}
+
+.alarm-result {
+  font-size: 22rpx;
+  color: #52c41a;
+}
+
+.alarm-result.pending {
+  color: #faad14;
+}
+
+/* 夜间模式样式 */
+.night-mode page {
+  background-color: #000 !important;
+  min-height: 100vh;
+}
+
+.night-mode .scrollarea {
+  background-color: #000 !important;
+  height: 100vh;
+}
+
+.night-mode .container {
+  background-color: #000 !important;
+  min-height: 100vh;
+}
+
+.night-mode .stat-item {
+  background-color: #2a2a2a;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.3);
+  border: 1rpx solid rgba(255,255,255,0.1);
+}
+
+.night-mode .stat-value {
+  color: #667eea;
+  text-shadow: 0 1rpx 2rpx rgba(0,0,0,0.5);
+}
+
+.night-mode .stat-label {
+  color: #999;
+}
+
+.night-mode .alarm-list {
+  background-color: #2a2a2a;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.3);
+  border: 1rpx solid rgba(255,255,255,0.1);
+}
+
+.night-mode .section-title {
+  color: #ccc;
+}
+
+.night-mode .section-more {
+  color: #8a91f5;
+}
+
+.night-mode .alarm-item {
+  border-bottom: 1rpx solid #3a3a3a;
+}
+
+.night-mode .alarm-title {
+  color: #ccc;
+}
+
+.night-mode .alarm-time {
+  color: #666;
+}
+
+.night-mode .alarm-location {
+  color: #999;
+}
+
+.night-mode .alarm-handler {
+  color: #999;
+}
+
+.night-mode .handler-name {
+  color: #ccc;
+}
+
+.night-mode .alarm-result {
+  color: #52c41a;
+}
+
+.night-mode .alarm-result.pending {
+  color: #faad14;
+}

@@ -1,0 +1,56 @@
+<view class="container {{nightMode ? 'night-mode' : ''}}">
+  <view class="gif-container">
+    <view class="camera-badge">📹 {{alarmInfo.cameraName || '室内摄像头'}}</view>
+    <image 
+      class="gif-image" 
+      src="{{alarmInfo.gifUrl}}" 
+      mode="aspectFit" 
+    />
+  </view>
+  
+  <view class="info-card">
+    <view class="info-header">
+      <view class="alarm-icon" wx:if="{{alarmInfo.type === 'critical'}}">🚨</view>
+      <view class="alarm-icon warning" wx:else>⚠️</view>
+      <view class="alarm-title-container">
+        <text class="alarm-title">{{alarmInfo.title || '未知告警'}}</text>
+        <text class="alarm-subtitle">{{alarmInfo.location || '未知位置'}} · {{alarmInfo.title || '未知告警'}}</text>
+      </view>
+    </view>
+    
+    <view class="info-grid">
+      <view class="info-item">
+        <view class="info-icon">📍</view>
+        <view class="info-content">
+          <text class="info-label">位置</text>
+          <text class="info-value">{{alarmInfo.location || '未知位置'}}</text>
+        </view>
+      </view>
+      
+      <view class="info-item">
+        <view class="info-icon">🕐</view>
+        <view class="info-content">
+          <text class="info-label">时间</text>
+          <text class="info-value">{{alarmInfo.time || '--'}}</text>
+        </view>
+      </view>
+      
+      <view class="info-item">
+        <view class="info-icon">👤</view>
+        <view class="info-content">
+          <text class="info-label">处理人</text>
+          <text class="info-value">{{alarmInfo.handler || '未分配'}}</text>
+        </view>
+      </view>
+      
+      <view class="info-item">
+        <view class="info-icon">📝</view>
+        <view class="info-content">
+          <text class="info-label">处理结果</text>
+          <text class="info-value result resolved" wx:if="{{alarmInfo.result === 'resolved'}}">已解决</text>
+          <text class="info-value result pending" wx:else>待跟进</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

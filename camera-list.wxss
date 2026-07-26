@@ -1,0 +1,258 @@
+.container {
+  padding: 20rpx;
+  padding-bottom: 120rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.title-section {
+  margin-bottom: 20rpx;
+  box-sizing: border-box;
+}
+
+.page-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.filter-bar {
+  margin-bottom: 20rpx;
+  box-sizing: border-box;
+}
+
+.filter-picker {
+  background-color: #ffffff;
+  padding: 24rpx 30rpx;
+  border-radius: 8rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1rpx solid #e0e0e0;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+}
+
+.filter-text {
+  font-size: 32rpx;
+  color: #333333;
+}
+
+.filter-arrow {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.camera-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  box-sizing: border-box;
+}
+
+.camera-card {
+  background-color: #ffffff;
+  border-radius: 12rpx;
+  overflow: hidden;
+  padding: 16rpx;
+  border: 1rpx solid #e0e0e0;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+}
+
+.camera-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 400rpx;
+  border-radius: 8rpx;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.camera-image {
+  width: 100%;
+  height: 100%;
+}
+
+.status-dot {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  border: 3rpx solid #ffffff;
+}
+
+.status-dot.online {
+  background-color: #4caf50;
+}
+
+.status-dot.offline {
+  background-color: #f44336;
+}
+
+.camera-info {
+  margin-top: 16rpx;
+  padding: 0 8rpx;
+}
+
+.camera-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  display: block;
+}
+
+.camera-time {
+  font-size: 24rpx;
+  color: #999999;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.add-btn-wrapper {
+  position: fixed;
+  bottom: 40rpx;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 20rpx;
+}
+
+.add-btn {
+  background: #667eea;
+  border-radius: 50rpx;
+  padding: 24rpx 60rpx;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  box-shadow: 0 8rpx 20rpx rgba(102, 126, 234, 0.4);
+  border: 1rpx solid #667eea;
+}
+
+.add-icon {
+  font-size: 48rpx;
+  color: #ffffff;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.add-text {
+  font-size: 32rpx;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+/* 添加摄像头卡片样式 */
+.add-camera-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.add-camera-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8rpx;
+  border: 2rpx dashed #e0e0e0;
+}
+
+.add-camera-icon {
+  font-size: 64rpx;
+  color: #667eea;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+}
+
+.add-camera-text {
+  font-size: 28rpx;
+  color: #667eea;
+  font-weight: bold;
+}
+
+/* 夜间模式样式 */
+.night-mode {
+  background-color: #1a1a1a !important;
+  min-height: 100vh;
+}
+
+.night-mode .container {
+  background-color: #1a1a1a !important;
+  min-height: 100vh;
+}
+
+.night-mode .page-title {
+  color: #ffffff;
+}
+
+.night-mode .filter-bar {
+  background-color: #2a2a2a !important;
+  border-bottom: 1rpx solid #3a3a3a;
+}
+
+.night-mode .filter-picker {
+  background-color: #3a3a3a !important;
+  border: 1rpx solid #3a3a3a;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.3);
+}
+
+.night-mode .filter-text {
+  color: #ffffff;
+}
+
+.night-mode .filter-arrow {
+  color: #ffffff;
+}
+
+.night-mode .camera-card {
+  background-color: #2a2a2a !important;
+  border: 1rpx solid #3a3a3a;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.3);
+}
+
+.night-mode .camera-name {
+  color: #ffffff;
+}
+
+.night-mode .camera-time {
+  color: #999999;
+}
+
+.night-mode .add-btn {
+  background: #1a1a1a !important;
+  box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.4);
+  border: 1rpx solid #3a3a3a;
+}
+
+.night-mode .add-icon {
+  color: #ffffff;
+}
+
+.night-mode .add-text {
+  color: #ffffff;
+}
+
+.night-mode .add-camera-overlay {
+  background-color: #1a1a1a;
+  border: 2rpx dashed #3a3a3a;
+}
+
+.night-mode .add-camera-icon {
+  color: #ffffff;
+}
+
+.night-mode .add-camera-text {
+  color: #ffffff;
+}
+
+

@@ -1,0 +1,33 @@
+<view class="container {{nightMode ? 'night-mode' : ''}}">
+
+
+  <view class="form-container">
+    <view class="form-item">
+      <text class="label">设备名称</text>
+      <input class="input" placeholder="请输入设备名称" value="{{deviceName}}" bindinput="bindDeviceNameInput"></input>
+    </view>
+
+    <view class="form-item">
+      <text class="label">设备IP</text>
+      <input class="input" placeholder="请输入设备IP地址" value="{{deviceIp}}" bindinput="bindDeviceIpInput"></input>
+    </view>
+
+    <view class="form-item">
+      <text class="label">设备类型</text>
+      <picker class="picker" bindchange="bindDeviceTypeChange" value="{{deviceTypeIndex}}" range="{{deviceTypes}}">
+        <view class="picker-text">{{deviceTypes[deviceTypeIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">设备状态</text>
+      <picker class="picker" bindchange="bindDeviceStatusChange" value="{{deviceStatusIndex}}" range="{{deviceStatuses}}">
+        <view class="picker-text">{{deviceStatuses[deviceStatusIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="button-container">
+      <button class="add-button" bindtap="addDevice">添加设备</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="header">
+    <view class="title">角色权限管理</view>
+    <view class="subtitle">学生 · 宿管 · 安保 · 管理员</view>
+  </view>
+
+  <view class="roles-section">
+    <view class="section-title">角色列表</view>
+    <view class="roles-grid">
+      <view class="role-card" wx:for="{{roleList}}" wx:key="id" bindtap="viewRoleDetail" data-id="{{item.id}}">
+        <view class="role-icon">{{item.icon}}</view>
+        <view class="role-name">{{item.name}}</view>
+        <view class="role-count">{{item.count}}人</view>
+        <view class="role-desc">{{item.description}}</view>
+        <view class="role-perms">
+          <text class="perm-tag" wx:for="{{item.permissions}}" wx:key="*this" wx:for-item="perm">{{perm}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="users-section">
+    <view class="section-header">
+      <view class="section-title">用户管理</view>
+      <view class="add-btn" bindtap="addUser">+ 添加</view>
+    </view>
+    <view class="users-list">
+      <view class="user-card" wx:for="{{userList}}" wx:key="id">
+        <view class="user-avatar">{{item.name.charAt(0)}}</view>
+        <view class="user-info">
+          <view class="user-name">{{item.name}}</view>
+          <view class="user-role role-{{item.role}}">{{item.role === 'student' ? '学生' : item.role === 'dorm' ? '宿管' : item.role === 'security' ? '安保' : '管理员'}}</view>
+          <view class="user-phone">{{item.phone}}</view>
+        </view>
+        <view class="user-action" catchtap="editUserRole" data-id="{{item.id}}">
+          <text class="action-icon">⋮</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

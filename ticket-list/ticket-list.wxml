@@ -1,0 +1,56 @@
+<view class="container">
+  <view class="header">
+    <view class="title">工单处理中心</view>
+    <view class="subtitle">工单派发 · 处理追踪 · 结果反馈</view>
+  </view>
+
+  <view class="status-tabs">
+    <view class="status-tab {{activeStatus === 'all' ? 'active' : ''}}" data-status="all" bindtap="switchStatus">
+      全部
+    </view>
+    <view class="status-tab {{activeStatus === 'pending' ? 'active' : ''}}" data-status="pending" bindtap="switchStatus">
+      待派单
+    </view>
+    <view class="status-tab {{activeStatus === 'processing' ? 'active' : ''}}" data-status="processing" bindtap="switchStatus">
+      处理中
+    </view>
+    <view class="status-tab {{activeStatus === 'completed' ? 'active' : ''}}" data-status="completed" bindtap="switchStatus">
+      已完成
+    </view>
+  </view>
+
+  <view class="ticket-list">
+    <block wx:for="{{ticketList}}" wx:key="id">
+      <view wx:if="{{activeStatus === 'all' || activeStatus === item.status}}" class="ticket-card status-{{item.status}}" bindtap="viewDetail" data-id="{{item.id}}">
+        <view class="card-header">
+          <view class="ticket-title">{{item.title}}</view>
+          <view class="ticket-level level-{{item.level}}">
+            {{item.level === 'urgent' ? '紧急' : item.level === 'warning' ? '重要' : '普通'}}
+          </view>
+        </view>
+        <view class="card-body">
+          <view class="ticket-info">
+            <text class="info-item">📍 {{item.location}}</text>
+            <text class="info-item">🕐 {{item.createTime}}</text>
+          </view>
+          <view class="ticket-assignee">
+            <text wx:if="{{item.assignee}}">负责人: {{item.assignee}}</text>
+            <text wx:else class="unassigned">待分配</text>
+          </view>
+        </view>
+        <view class="card-footer">
+          <view class="ticket-status">
+            {{item.status === 'pending' ? '待派单' : item.status === 'processing' ? '处理中' : '已完成'}}
+          </view>
+          <view wx:if="{{item.completeTime}}" class="complete-time">
+            完成: {{item.completeTime}}
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="fab-btn" bindtap="createTicket">
+    <text class="fab-icon">+</text>
+  </view>
+</view>

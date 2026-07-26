@@ -1,0 +1,64 @@
+<view class="container">
+  <view class="header level-{{ticket.level}}">
+    <view class="ticket-id">#{{ticket.id}}</view>
+    <view class="ticket-status">{{ticket.status === 'pending' ? '待派单' : ticket.status === 'processing' ? '处理中' : '已完成'}}</view>
+  </view>
+
+  <view class="info-section">
+    <view class="section-title">工单信息</view>
+    <view class="ticket-title">{{ticket.title}}</view>
+    <view class="ticket-meta">
+      <view class="meta-item">📍 {{ticket.location}}</view>
+      <view class="meta-item">🕐 {{ticket.createTime}}</view>
+      <view class="meta-item priority-{{ticket.priority}}">
+        优先级: {{ticket.priority === 'high' ? '高' : ticket.priority === 'medium' ? '中' : '低'}}
+      </view>
+    </view>
+    <view class="ticket-desc">{{ticket.description}}</view>
+  </view>
+
+  <view class="related-section" wx:if="{{ticket.relatedAlert}}" bindtap="viewRelatedAlert">
+    <view class="section-title">关联告警</view>
+    <view class="related-card">
+      <view class="related-icon">🔗</view>
+      <view class="related-info">
+        <view class="related-text">查看关联告警详情</view>
+        <view class="related-hint">点击前往</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="assignee-section" wx:if="{{ticket.status === 'pending'}}">
+    <view class="section-title">选择处理人</view>
+    <view class="assignee-list">
+      <view class="assignee-item" wx:for="{{assigneeList}}" wx:key="id" bindtap="assignTicket" data-id="{{item.id}}" data-name="{{item.name}}">
+        <view class="assignee-avatar">{{item.name.charAt(0)}}</view>
+        <view class="assignee-info">
+          <view class="assignee-name">{{item.name}}</view>
+          <view class="assignee-role">{{item.role}}</view>
+        </view>
+        <view class="assignee-status status-{{item.status}}">
+          {{item.status === 'online' ? '在线' : item.status === 'busy' ? '忙碌' : '离线'}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="trace-section">
+    <view class="section-title">处理追踪</view>
+    <view class="trace-list">
+      <view class="trace-item" wx:for="{{ticket.traceList}}" wx:key="time">
+        <view class="trace-time">{{item.time}}</view>
+        <view class="trace-content">
+          <view class="trace-action">{{item.action}}</view>
+          <view class="trace-user">{{item.user}}</view>
+        </view>
+      </view>
+    </view>
+    <button class="add-trace-btn" bindtap="addTrace">+ 添加处理记录</button>
+  </view>
+
+  <view class="actions" wx:if="{{ticket.status !== 'completed'}}">
+    <button class="action-btn primary" bindtap="completeTicket">✅ 完成工单</button>
+  </view>
+</view>

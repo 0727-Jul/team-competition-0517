@@ -1,0 +1,339 @@
+page {
+  background-color: #f5f5f5;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #ffffff;
+  border-bottom: 1rpx solid #e0e0e0;
+}
+
+.top-left {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.top-center {
+  flex: 2;
+  text-align: center;
+}
+
+.back-btn {
+  background-color: #f0f0f0;
+  padding: 16rpx 24rpx;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.camera-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.top-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.more-btn {
+  background-color: #f0f0f0;
+  padding: 16rpx 24rpx;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.video-wrapper {
+  flex: 1;
+  position: relative;
+  margin: 0;
+  background-color: #ffffff;
+  border-radius: 0;
+  overflow: hidden;
+  min-height: 400rpx;
+}
+
+.night-mode .video-wrapper {
+  background-color: #000 !important;
+}
+
+.video-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.alarm-tag {
+  position: absolute;
+  top: 20rpx;
+  left: 20rpx;
+  background-color: #f44336;
+  padding: 12rpx 20rpx;
+  border-radius: 4rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.alarm-type {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.alarm-time {
+  font-size: 24rpx;
+  color: #ffffff;
+}
+
+.recording-tag {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  background-color: rgba(244, 67, 54, 0.9);
+  padding: 10rpx 20rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.recording-dot {
+  width: 12rpx;
+  height: 12rpx;
+  background-color: #ffffff;
+  border-radius: 50%;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0.3; }
+}
+
+.recording-text {
+  font-size: 24rpx;
+  color: #ffffff;
+}
+
+.stop-record-btn {
+  position: absolute;
+  bottom: 30rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.stop-record-inner {
+  width: 100rpx;
+  height: 100rpx;
+  background-color: rgba(244, 67, 54, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4rpx solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8rpx 24rpx rgba(244, 67, 54, 0.5);
+}
+
+.stop-record-icon {
+  font-size: 36rpx;
+  color: #ffffff;
+}
+
+.bottom-bar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 30rpx 20rpx;
+  background-color: #ffffff;
+  border-top: 1rpx solid #e0e0e0;
+}
+
+.function-btn {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 10rpx;
+}
+
+.function-btn text {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.function-btn .current-level {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 5rpx;
+}
+
+.function-btn .current-level.level-low {
+  color: #4caf50;
+}
+
+.function-btn .current-level.level-medium {
+  color: #ffc107;
+}
+
+.function-btn .current-level.level-high {
+  color: #f44336;
+}
+
+/* 告警等级选择弹窗 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 20rpx 20rpx 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.night-mode .modal-content {
+  background-color: #2a2a2a;
+}
+
+.modal-item {
+  padding: 35rpx;
+  text-align: center;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.night-mode .modal-item {
+  border-bottom-color: #3a3a3a;
+}
+
+.modal-item text {
+  font-size: 32rpx;
+  color: #333;
+}
+
+.night-mode .modal-item text {
+  color: #fff;
+}
+
+.modal-item.cancel {
+  margin-top: 20rpx;
+  background-color: #f5f5f5;
+  border-radius: 0 0 20rpx 20rpx;
+}
+
+.night-mode .modal-item.cancel {
+  background-color: #1a1a1a;
+}
+
+.modal-item.cancel text {
+  color: #999;
+}
+
+/* 夜间模式样式 */
+.night-mode page {
+  background-color: #000 !important;
+  margin: 0;
+  padding: 0;
+}
+
+.night-mode .container {
+  background-color: #000 !important;
+  min-height: 100vh;
+}
+
+.night-mode .top-bar {
+  background-color: #000 !important;
+  border-bottom: none;
+}
+
+.night-mode .back-btn {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+
+.night-mode .camera-name {
+  color: #ffffff !important;
+}
+
+.night-mode .more-btn {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+
+.night-mode .bottom-bar {
+  background-color: #000 !important;
+  border-top: none;
+}
+
+.night-mode .function-btn text {
+  color: #ffffff !important;
+}
+
+/* 更多菜单弹窗 */
+.more-menu-content {
+  width: 90%;
+  max-width: 500rpx;
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  margin: 20rpx;
+  padding: 10rpx 0;
+}
+
+.night-mode .more-menu-content {
+  background-color: #2a2a2a;
+}
+
+.more-menu-item {
+  display: flex;
+  align-items: center;
+  padding: 25rpx 30rpx;
+}
+
+.more-menu-item:active {
+  background-color: #f5f5f5;
+}
+
+.night-mode .more-menu-item:active {
+  background-color: #3a3a3a;
+}
+
+.more-menu-icon {
+  font-size: 36rpx;
+  margin-right: 20rpx;
+}
+
+.more-menu-text {
+  font-size: 30rpx;
+  color: #333;
+}
+
+.night-mode .more-menu-text {
+  color: #fff;
+}

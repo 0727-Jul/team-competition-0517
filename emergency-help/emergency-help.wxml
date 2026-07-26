@@ -1,0 +1,70 @@
+<view class="container">
+  <view class="sos-section">
+    <view class="sos-btn {{isSOSActive ? 'active' : ''}}" bindtap="startSOS" catchtap="confirmSOS" wx:if="{{!isSOSActive}}">
+      <view class="sos-icon">🆘</view>
+      <view class="sos-text">一键求助</view>
+    </view>
+    <view class="sos-btn active" wx:if="{{isSOSActive}}">
+      <view class="countdown">{{countdown}}</view>
+      <view class="sending-text">正在发送求助...</view>
+    </view>
+    <view class="sos-tip">紧急情况下使用，将立即通知附近安保</view>
+  </view>
+
+  <view class="location-section">
+    <view class="location-icon">📍</view>
+    <view class="location-text">{{location}}</view>
+  </view>
+
+  <view class="help-type-section">
+    <view class="section-title">快速求助</view>
+    <view class="type-grid">
+      <view class="type-card {{selectedType === item.id ? 'active' : ''}}" wx:for="{{helpTypeList}}" wx:key="id" bindtap="selectHelpType" data-type="{{item.id}}">
+        <view class="type-icon">{{item.icon}}</view>
+        <view class="type-name">{{item.name}}</view>
+        <view class="type-desc">{{item.desc}}</view>
+      </view>
+    </view>
+    <button class="quick-help-btn" bindtap="quickHelp">发送快速求助</button>
+  </view>
+
+  <view class="contact-section">
+    <view class="section-title">紧急联系</view>
+    <view class="contact-card" bindtap="callSecurity">
+      <view class="contact-icon">📞</view>
+      <view class="contact-info">
+        <view class="contact-name">安保中心</view>
+        <view class="contact-phone">110-12345678</view>
+      </view>
+      <view class="contact-arrow">›</view>
+    </view>
+  </view>
+
+  <view class="history-section">
+    <view class="section-title">求助记录</view>
+    <view class="history-list">
+      <view class="history-item" wx:for="{{recentHelpList}}" wx:key="id" bindtap="viewHelpDetail" data-id="{{item.id}}">
+        <view class="history-info">
+          <view class="history-type">{{item.type}}</view>
+          <view class="history-location">{{item.location}}</view>
+        </view>
+        <view class="history-meta">
+          <view class="history-time">{{item.time}}</view>
+          <view class="history-status {{item.status}}">{{item.status === 'completed' ? '已处理' : '处理中'}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showConfirm}}" class="confirm-mask" bindtap="cancelSOS">
+    <view class="confirm-panel" catchtap="stopPropagation">
+      <view class="confirm-icon">⚠️</view>
+      <view class="confirm-title">确认发送求助？</view>
+      <view class="confirm-desc">将立即通知附近安保人员</view>
+      <view class="confirm-btns">
+        <view class="confirm-btn cancel" bindtap="cancelSOS">取消</view>
+        <view class="confirm-btn confirm" bindtap="confirmSOS">确认</view>
+      </view>
+    </view>
+  </view>
+</view>

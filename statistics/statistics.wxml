@@ -1,0 +1,150 @@
+<view class="container">
+  <view class="header">
+    <view class="title">数据统计中心</view>
+    <view class="subtitle">安防热力图 · 事件统计 · 月度分析</view>
+  </view>
+
+  <view class="tabs">
+    <view class="tab {{activeTab === 'overview' ? 'active' : ''}}" data-tab="overview" bindtap="switchTab">📊 总览</view>
+    <view class="tab {{activeTab === 'heatmap' ? 'active' : ''}}" data-tab="heatmap" bindtap="switchTab">🔥 热力图</view>
+    <view class="tab {{activeTab === 'report' ? 'active' : ''}}" data-tab="report" bindtap="switchTab">📈 报表</view>
+  </view>
+
+  <view wx:if="{{activeTab === 'overview'}}" class="tab-content">
+    <view class="stats-grid">
+      <view class="stat-card">
+        <view class="stat-value">{{overviewData.totalAlerts}}</view>
+        <view class="stat-label">总告警数</view>
+        <view class="stat-trend up">↑ 12% 较上月</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-value">{{overviewData.handledRate}}%</view>
+        <view class="stat-label">处理率</view>
+        <view class="stat-trend up">↑ 5% 较上月</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-value">{{overviewData.responseTime}}</view>
+        <view class="stat-label">平均响应</view>
+        <view class="stat-trend down">↓ 15秒 较上月</view>
+      </view>
+      <view class="stat-card">
+        <view class="stat-value">{{overviewData.highRiskAreas}}</view>
+        <view class="stat-label">高风险区域</view>
+        <view class="stat-trend up">↑ 1个 较上月</view>
+      </view>
+    </view>
+
+    <view class="category-section">
+      <view class="section-title">告警类型分布</view>
+      <view class="category-list">
+        <view class="category-item" wx:for="{{categoryData}}" wx:key="name">
+          <view class="category-color" style="background: {{item.color}}"></view>
+          <view class="category-info">
+            <view class="category-name">{{item.name}}</view>
+            <view class="category-bar">
+              <view class="category-bar-fill" style="width: {{item.count / 56 * 100}}%; background: {{item.color}}"></view>
+            </view>
+          </view>
+          <view class="category-count">{{item.count}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="high-risk-section">
+      <view class="section-title">高风险区域TOP5</view>
+      <view class="risk-list">
+        <view class="risk-item" wx:for="{{areaList}}" wx:key="name" bindtap="viewAreaDetail" data-name="{{item.name}}">
+          <view class="risk-rank">{{index + 1}}</view>
+          <view class="risk-info">
+            <view class="risk-name">{{item.name}}</view>
+            <view class="risk-level level-{{item.level}}">{{item.level === 'high' ? '高风险' : item.level === 'medium' ? '中风险' : '低风险'}}</view>
+          </view>
+          <view class="risk-count">{{item.count}}次</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{activeTab === 'heatmap'}}" class="tab-content">
+    <view class="heatmap-section">
+      <view class="section-title">校园安防热力图</view>
+      <view class="map-container">
+        <view class="map-placeholder">
+          <view class="map-icon">🗺️</view>
+          <view class="map-text">热力图显示区域</view>
+        </view>
+        <view class="heat-dots">
+          <view class="heat-dot high" wx:if="{{item.level === 'high'}}" wx:for="{{areaList}}" wx:key="name" style="left: {{item.x}}%; top: {{item.y}}%; width: {{80 + item.count}}rpx; height: {{80 + item.count}}rpx;"></view>
+          <view class="heat-dot medium" wx:if="{{item.level === 'medium'}}" wx:for="{{areaList}}" wx:key="name" style="left: {{item.x}}%; top: {{item.y}}%; width: {{60 + item.count * 0.8}}rpx; height: {{60 + item.count * 0.8}}rpx;"></view>
+          <view class="heat-dot low" wx:if="{{item.level === 'low'}}" wx:for="{{areaList}}" wx:key="name" style="left: {{item.x}}%; top: {{item.y}}%; width: {{40 + item.count * 0.5}}rpx; height: {{40 + item.count * 0.5}}rpx;"></view>
+        </view>
+      </view>
+      <view class="heat-legend">
+        <view class="legend-item">
+          <view class="legend-color high"></view>
+          <view class="legend-label">高风险</view>
+        </view>
+        <view class="legend-item">
+          <view class="legend-color medium"></view>
+          <view class="legend-label">中风险</view>
+        </view>
+        <view class="legend-item">
+          <view class="legend-color low"></view>
+          <view class="legend-label">低风险</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="heat-area-list">
+      <view class="section-title">风险区域详情</view>
+      <view class="heat-area-item" wx:for="{{areaList}}" wx:key="name">
+        <view class="heat-area-name">{{item.name}}</view>
+        <view class="heat-area-stats">
+          <view class="heat-stat">告警 {{item.count}}次</view>
+          <view class="heat-stat level-{{item.level}}">{{item.level === 'high' ? '高' : item.level === 'medium' ? '中' : '低'}}风险</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{activeTab === 'report'}}" class="tab-content">
+    <view class="chart-section">
+      <view class="section-title">月度告警趋势</view>
+      <view class="chart-container">
+        <view class="chart-bars">
+          <view class="chart-bar" wx:for="{{monthlyData}}" wx:key="month">
+            <view class="bar-fill" style="height: {{item.count / 35 * 100}}%"></view>
+            <view class="bar-label">{{item.month}}</view>
+            <view class="bar-value">{{item.count}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="report-section">
+      <view class="section-title">安全分析报告</view>
+      <view class="report-list">
+        <view class="report-item">
+          <view class="report-title">2026年4月安全分析报告</view>
+          <view class="report-info">生成时间: 2026-04-29 09:00</view>
+          <view class="report-tags">
+            <view class="report-tag">月度</view>
+            <view class="report-tag">完整</view>
+          </view>
+        </view>
+        <view class="report-item">
+          <view class="report-title">2026年Q1季度安全分析报告</view>
+          <view class="report-info">生成时间: 2026-04-01 10:30</view>
+          <view class="report-tags">
+            <view class="report-tag">季度</view>
+            <view class="report-tag">完整</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="export-section">
+      <button class="export-btn" bindtap="exportReport">📥 导出本月报表</button>
+    </view>
+  </view>
+</view>

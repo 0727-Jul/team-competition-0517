@@ -1,0 +1,63 @@
+<view class="container {{nightMode ? 'night-mode' : ''}}">
+  <view class="header">
+    <text class="title">隐私政策</text>
+  </view>
+  
+  <view class="content">
+    <view class="article">
+      <text class="article-title">一、隐私政策的适用范围</text>
+      <text class="article-content">
+        本隐私政策适用于智鉴卫盾小程序（以下简称"本服务"）。本服务由智鉴卫盾团队（以下简称"我们"）提供。
+      </text>
+      
+      <text class="article-title">二、收集的个人信息</text>
+      <text class="article-content">
+        1. 注册信息：您注册时提供的手机号、微信账号信息等。
+        2. 使用信息：您使用本服务时产生的日志信息，包括设备信息、操作记录等。
+        3. 位置信息：您授权后获取的地理位置信息，用于地图相关功能。
+      </text>
+      
+      <text class="article-title">三、信息的使用</text>
+      <text class="article-content">
+        1. 提供和维护服务：用于提供、维护和改善本服务的功能。
+        2. 安全保障：用于保障服务安全，防止欺诈和滥用行为。
+        3. 个性化服务：根据您的使用习惯提供个性化推荐和服务。
+        4. 合规要求：根据法律法规要求或司法机关指令提供信息。
+      </text>
+      
+      <text class="article-title">四、信息的存储和保护</text>
+      <text class="article-content">
+        1. 您的信息将存储在安全的服务器上，并采取加密等技术措施保护。
+        2. 我们仅授权必要的员工访问您的信息，并要求他们遵守保密义务。
+        3. 除非经您同意或法律法规要求，我们不会向第三方披露您的个人信息。
+      </text>
+      
+      <text class="article-title">五、信息的共享</text>
+      <text class="article-content">
+        除以下情况外，我们不会向任何第三方共享您的个人信息：
+        1. 获得您的明确同意；
+        2. 根据法律法规或司法机关的要求；
+        3. 为保护我们或他人的合法权益；
+        4. 与我们的合作伙伴共享，但仅在必要范围内，并要求他们遵守隐私保护义务。
+      </text>
+      
+      <text class="article-title">六、您的权利</text>
+      <text class="article-content">
+        1. 访问权：您可以查看和管理您的个人信息。
+        2. 修改权：您可以修改您的个人信息。
+        3. 删除权：您可以申请删除您的账号和相关信息。
+        4. 撤回授权：您可以撤回对某些权限的授权。
+      </text>
+      
+      <text class="article-title">七、儿童隐私保护</text>
+      <text class="article-content">
+        本服务不面向未满18周岁的未成年人。如果您是未成年人，请在监护人的指导下使用本服务。
+      </text>
+      
+      <text class="article-title">八、政策的变更</text>
+      <text class="article-content">
+        我们有权随时修改本隐私政策，并通过小程序公告的方式通知您。您继续使用本服务即表示接受修改后的政策。
+      </text>
+    </view>
+  </view>
+</view>

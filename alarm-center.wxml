@@ -1,0 +1,80 @@
+<scroll-view class="scrollarea {{nightMode ? 'night-mode' : ''}}" scroll-y type="list">
+  <view class="container {{nightMode ? 'night-mode' : ''}}">
+    <!-- 筛选区域 -->
+    <view class="filter-area">
+      <view class="filter-item" bindtap="showLevelFilter">
+        <text class="filter-label">告警等级</text>
+        <text class="filter-value">{{levelLabels[selectedLevel] || '全部'}}</text>
+        <text class="filter-arrow">▼</text>
+      </view>
+      <view class="filter-item" bindtap="showTypeFilter">
+        <text class="filter-label">告警类型</text>
+        <text class="filter-value">{{typeLabels[selectedType] || '全部'}}</text>
+        <text class="filter-arrow">▼</text>
+      </view>
+      <view class="filter-item" bindtap="showTimeFilter">
+        <text class="filter-label">时间筛选</text>
+        <text class="filter-value">{{timeLabels[selectedTime] || '全部'}}</text>
+        <text class="filter-arrow">▼</text>
+      </view>
+    </view>
+
+    <view class="alarm-stats">
+      <view class="stat-item">
+        <text class="stat-value">{{totalAlarms}}</text>
+        <text class="stat-label">总告警数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{unreadAlarms}}</text>
+        <text class="stat-label">未读告警</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{processedAlarms}}</text>
+        <text class="stat-label">已处理</text>
+      </view>
+    </view>
+
+    <view class="alarm-list">
+      <view class="section-header">
+        <text class="section-title">最新告警</text>
+        <text class="section-more" bindtap="markAllRead">全部已读</text>
+      </view>
+      <view class="alarm-item" wx:for="{{filteredAlarms}}" wx:key="id" bindtap="viewAlarmDetail" data-id="{{item.id}}">
+        <view class="alarm-icon" wx:if="{{item.type === 'warning'}}">⚠️</view>
+        <view class="alarm-icon critical" wx:else>🚨</view>
+        <view class="alarm-content">
+          <view class="alarm-header">
+            <text class="alarm-title">{{item.title}}</text>
+            <text class="alarm-time">{{item.time}}</text>
+          </view>
+          <text class="alarm-description">{{item.description}}</text>
+          <view class="alarm-info">
+            <text class="alarm-location">{{item.location}}</text>
+            <text class="alarm-camera">摄像头: {{item.cameraName}}</text>
+          </view>
+        </view>
+        <view class="alarm-status" wx:if="{{!item.read}}">未读</view>
+      </view>
+      <view class="empty-state" wx:if="{{filteredAlarms.length === 0}}">
+        <text class="empty-text">暂无告警数据</text>
+      </view>
+    </view>
+  </view>
+</scroll-view>
+
+<!-- 筛选菜单 -->
+<view class="filter-menu" wx:if="{{showFilterMenu}}">
+  <view class="menu-mask" bindtap="closeFilterMenu"></view>
+  <view class="menu-content">
+    <view class="menu-header">
+      <text class="menu-title">{{filterMenuTitle}}</text>
+      <text class="menu-close" bindtap="closeFilterMenu">✕</text>
+    </view>
+    <view class="menu-body">
+      <view class="menu-item" wx:for="{{filterOptions}}" wx:key="value" bindtap="selectFilterOption" data-value="{{item.value}}">
+        <text class="menu-item-text">{{item.label}}</text>
+        <text class="menu-item-check" wx:if="{{item.value === currentFilterValue}}">✓</text>
+      </view>
+    </view>
+  </view>
+</view>

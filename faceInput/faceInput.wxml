@@ -1,0 +1,70 @@
+<view class="container {{nightMode ? 'night-mode' : ''}}">
+  <view class="face-preview" wx:if="{{faceImage}}">
+    <view class="preview-container">
+      <image class="preview-image" src="{{faceImage}}" mode="aspectFill"></image>
+      <view class="face-frame"></view>
+    </view>
+    <text class="preview-tip">人脸已识别</text>
+    <text class="preview-hint">点击下方按钮重新选择</text>
+  </view>
+
+  <view class="face-input-area" wx:else>
+    <view class="upload-icon">
+      <text class="icon-text">👤</text>
+    </view>
+    <text class="input-tip">请上传人脸照片</text>
+    <text class="input-hint">需确保面部清晰可见，光线充足</text>
+    <view class="button-group">
+      <button class="camera-btn" bindtap="chooseImage">
+        <text class="btn-icon">🖼️</text>
+        <text class="btn-text">从相册选择</text>
+      </button>
+      <button class="camera-btn" bindtap="takePhoto">
+        <text class="btn-icon">📷</text>
+        <text class="btn-text">拍照</text>
+      </button>
+    </view>
+  </view>
+
+  <view class="form-area">
+    <view class="form-item">
+      <text class="form-label">姓名</text>
+      <input
+        class="name-input {{name ? 'has-value' : ''}}"
+        placeholder="请输入姓名"
+        placeholder-class="placeholder"
+        bindinput="inputName"
+        value="{{name}}"
+        maxlength="20"
+      ></input>
+      <text class="char-count">{{name.length || 0}}/20</text>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">备注（选填）</text>
+      <input
+        class="name-input {{remark ? 'has-value' : ''}}"
+        placeholder="请输入备注信息"
+        placeholder-class="placeholder"
+        bindinput="inputRemark"
+        value="{{remark}}"
+        maxlength="50"
+      ></input>
+      <text class="char-count">{{remark.length || 0}}/50</text>
+    </view>
+  </view>
+
+  <view class="tips-area">
+    <view class="tips-header">
+      <text class="tips-title">📋 录入须知</text>
+    </view>
+    <view class="tips-list">
+      <text class="tips-item">• 请保持面部正对摄像头</text>
+      <text class="tips-item">• 确保光线充足且均匀</text>
+      <text class="tips-item">• 避免佩戴口罩、墨镜等遮挡物</text>
+      <text class="tips-item">• 表情自然，睁眼闭嘴</text>
+    </view>
+  </view>
+
+
+</view>

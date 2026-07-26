@@ -1,0 +1,44 @@
+<scroll-view class="scrollarea {{nightMode ? 'night-mode' : ''}}" scroll-y type="list">
+  <view class="container {{nightMode ? 'night-mode' : ''}}">
+    <view class="alarm-stats">
+      <view class="stat-item">
+        <text class="stat-value">{{totalHandled}}</text>
+        <text class="stat-label">已处理告警</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{avgHandleTime}}</text>
+        <text class="stat-label">平均处理时间</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{pendingAlarms}}</text>
+        <text class="stat-label">待处理告警</text>
+      </view>
+    </view>
+
+    <view class="alarm-list">
+      <view class="section-header">
+        <text class="section-title">处理记录</text>
+        <text class="section-more" bindtap="filterAlarms">筛选</text>
+      </view>
+      <view class="alarm-item" wx:for="{{filteredAlarms}}" wx:key="id" bindtap="viewDetail" data-alarm="{{JSON.stringify(item)}}">
+        <image class="alarm-image" src="{{item.image}}" mode="aspectFill" />
+        <view class="alarm-content">
+          <view class="alarm-header">
+            <view class="alarm-icon" wx:if="{{item.type === 'critical'}}">🚨</view>
+            <view class="alarm-icon warning" wx:else>⚠️</view>
+            <text class="alarm-title">{{item.title}}</text>
+          </view>
+          <text class="alarm-location">{{item.location}}</text>
+          <text class="alarm-time">{{item.time}}</text>
+          <view class="alarm-handler">
+            <text class="handler-label">处理人：</text>
+            <text class="handler-name">{{item.handler}}</text>
+          </view>
+          <text class="alarm-result" wx:if="{{item.result === 'resolved'}}">处理结果：已解决</text>
+          <text class="alarm-result pending" wx:else>处理结果：待跟进</text>
+        </view>
+        <view class="alarm-arrow"></view>
+      </view>
+    </view>
+  </view>
+</scroll-view>

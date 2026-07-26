@@ -1,0 +1,185 @@
+.container {
+  padding: 20rpx;
+  background: #f5f7fa;
+  min-height: 100vh;
+}
+
+.header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40rpx;
+  border-radius: 20rpx;
+  margin-bottom: 30rpx;
+  color: white;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.subtitle {
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+.status-tabs {
+  display: flex;
+  background: white;
+  border-radius: 15rpx;
+  padding: 10rpx;
+  margin-bottom: 30rpx;
+}
+
+.status-tab {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx;
+  border-radius: 10rpx;
+  font-size: 26rpx;
+  transition: all 0.3s;
+}
+
+.status-tab.active {
+  background: #667eea;
+  color: white;
+}
+
+.ticket-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  padding-bottom: 120rpx;
+}
+
+.ticket-card {
+  background: white;
+  border-radius: 15rpx;
+  padding: 30rpx;
+  border-left: 6rpx solid #d9d9d9;
+}
+
+.ticket-card.status-pending {
+  border-left-color: #ff4d4f;
+}
+
+.ticket-card.status-processing {
+  border-left-color: #faad14;
+}
+
+.ticket-card.status-completed {
+  border-left-color: #52c41a;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.ticket-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+  flex: 1;
+}
+
+.ticket-level {
+  padding: 6rpx 16rpx;
+  border-radius: 15rpx;
+  font-size: 22rpx;
+  margin-left: 15rpx;
+}
+
+.ticket-level.level-urgent {
+  background: #fff1f0;
+  color: #ff4d4f;
+}
+
+.ticket-level.level-warning {
+  background: #fffbe6;
+  color: #faad14;
+}
+
+.ticket-level.level-info {
+  background: #e6f7ff;
+  color: #1890ff;
+}
+
+.card-body {
+  margin-bottom: 20rpx;
+}
+
+.ticket-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  margin-bottom: 15rpx;
+}
+
+.info-item {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.ticket-assignee {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.ticket-assignee .unassigned {
+  color: #ff4d4f;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.ticket-status {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.status-pending .ticket-status {
+  color: #ff4d4f;
+}
+
+.status-processing .ticket-status {
+  color: #faad14;
+}
+
+.status-completed .ticket-status {
+  color: #52c41a;
+}
+
+.complete-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.fab-btn {
+  position: fixed;
+  right: 40rpx;
+  bottom: 40rpx;
+  width: 100rpx;
+  height: 100rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(102, 126, 234, 0.4);
+  z-index: 100;
+}
+
+.fab-icon {
+  font-size: 60rpx;
+  color: white;
+  line-height: 1;
+  font-weight: 300;
+}
